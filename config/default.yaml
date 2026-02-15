@@ -1,0 +1,28 @@
+# Default configuration for the OpenAI fine-tuning workflow.
+#
+# Override any value by passing a custom config file:
+#   python scripts/run_fine_tuning.py --config config/my_experiment.yaml
+
+# Base model to fine-tune
+model: "gpt-4o-mini"
+
+# Optional suffix appended to the fine-tuned model name
+# e.g. suffix: "customer-support" -> ft:gpt-4o-mini:org:customer-support:abc123
+suffix: null
+
+# Seed for reproducibility (null = auto-generated)
+seed: null
+
+# Training method configuration
+method:
+  type: "supervised"
+  supervised:
+    hyperparameters:
+      n_epochs: "auto"
+      batch_size: "auto"
+      learning_rate_multiplier: "auto"
+
+# Job monitoring settings
+monitoring:
+  poll_interval_seconds: 5
+  log_events: true
